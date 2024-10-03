@@ -1,5 +1,5 @@
 
-### Defining arguments
+# Defining arguments
 
 One way to achieve a multi-sample functioning script, very simply is to feed files into your script. The most basic way to do this in bash is to just add them to you line of code:
 
