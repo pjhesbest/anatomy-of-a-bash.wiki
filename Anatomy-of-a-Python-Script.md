@@ -1,17 +1,17 @@
 
-### Defining arguments
+# Defining arguments
 
 ```{python}
 
 ```
 
-### Defining default variables
+# Defining default variables
 
 ```{python}
 
 ```
 
-### Generating logs-files
+# Generating logs-files
 
 ```{python}
 
