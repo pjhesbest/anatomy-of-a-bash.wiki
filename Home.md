@@ -7,7 +7,7 @@ This a completely acceptable way to opperate, but once you scale up and require 
 
 Bear in mind, that BASH is not always the best language for achieving this (python is a good alternative), but if all you know is a little BASH and havent had the time to learn Python, or another laguage, this guide is to help you start writing some simple and multi-sample functioning scripts. 
 
-### Aims:
+### Aims
 
 The main aim of this guide is to show you way in which you can write BASH, R and Python scripts that: 
 1. Perform single/limited function(s) suitable for any appropriate data-type for that process
