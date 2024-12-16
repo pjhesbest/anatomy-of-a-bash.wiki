@@ -1,6 +1,6 @@
 ## Anatomy of a BASH script
 
-### Modular scripts
+# Modular scripts
 Since most of my script are sent to a computing cluter, they must be send in the form of a BASH script (some servers do accept python scripts, though I have had a problem in the past with activing conda). For simple local operations, such as using <code>seqkit</code> to check the number of reads of a FASTQ/A file, I use them as is, but when I want to perform an assembly and QC the contics, I would write a simple script that I can send to a cluster.
 
 I find it is helpful to approach script writing with modularity at the forefront (Figure 1). I like to breakdown all the primary functions I need for specific tools with lots of inputs and outputs, and how can I make it such that data from any project can be fed into it, and the outputs can be utilised by the next programme contained within another script. When you take this moduler approach, you are able to wrap all your individual scripts using a wrapped (i.e NextFlow, Snakemake) to build more complete pipelines that can perform something like: **raw FASTQ &rarr; Adaptor trimming and QC &rarr; Assembly &rarr; contig QC &rarr; Annotation &rarr; Phylogeny**. You might not always need to write your own, as there is a wealth of tools for bacterial and viral genomics available. But if you are working a non-model organism, or want to use tools built specifically for a specific organism, then you may have to write your own workflows.
@@ -15,7 +15,7 @@ This tutorial will mostly dicuss the setup of a script, as that is where you can
 ![image](figures/Figure2.png)
 <small>**Figure 2.** Example script that downloads from NCBI the assembly data for bacterial genomes and accepts a list of bacterial genome accession IDs to download either the nucleotides or proteins. Highlighted is the part of the script that will be covered in this guide.</small>
 
-### Starting your script with a bang
+# Starting your script with a bang
 The the first line of a BASH script is called a *shebang*, and it specifies which interpreter/language will be used when executing the script. You might see a few different versions of this, and they can change the way your script operates.
 
 - <code>#!/usr/bin/env bash</code> : This is **generally the safest choice in an HPC environment** if your script requires bash-specific features. Using env  ensures the bash interpreter is found via the environment's PATH, which can be modified by the module system. Useful in HPC environments, where modules may alter the available shell or software versions.
@@ -23,7 +23,7 @@ The the first line of a BASH script is called a *shebang*, and it specifies whic
 - <code>#!/bin/sh</code> : If your script doesn’t require any bash-specific features and you just need a simple, lightweight script for tasks like job submission, basic file handling, or running commands.
 - <code>#!/bin/sh -</code> : This is a more niche use case, and usually, you won’t need to run your HPC scripts in a login shell unless your environment setup is complex and isn't automatically inherited from your job scheduler.
 
-### Printing a help message
+# Printing a help message
 
 A help message is just a chunk of text, and unlike in R and Python is actually detached from the argument definement (covered below). This means, that just because you write it in your help message, doesnt actually mean it is reflected in the defined arguments. Because of this, I prefere to have the help message written before writing the argument definition, as it helps remind me exactly what I need. For this you simply define a function called <code>Help()</code>, and open up the function with curly brakets <code>{</code>. The help message itself it just generated using <code>echo</code>. After the message is written, you close the function with another curly braket <code>}</code>. The help message can be called simply by using the new command <code>Help</code>, in your script.
 
@@ -43,7 +43,7 @@ Help(){
 Help # to print the help message
 ```
 
-### Defining arguments
+# Defining arguments
 
 One way to achieve a multi-sample functioning script very simply is to feed files into your script, rather than have the target file/values defined in the script. The most basic way to do this in BASH is to just add them to the end of you line of code:
 
@@ -87,7 +87,7 @@ You can change this to have as many or as few arguments as you want. It is impor
 
 A final feature you can take advatage of is utilising a <code>true</code>/<code>false</code> statement in the argument definement (e.g <code>Q)QCSPAdes=false;;</code>). For example, the assembler  SPAdes perform an optional read error correction by default, but if you perform error correction prior you may want to disable this with the SPAdes specific flag <code>--only-assembler</code>. In the example script the the flag <code>-Q</code> is added for when you want SPAdes to only perform the assembly, or omit the flag it in order to resort to the default setting, which in the example is false (i.e. perform/do not disable error correction). If you do this, you will later have to include an <code>if</code> statement in order to enact this in both a <code>true</code> and <code>false</code> scenario (this will be covered later).
 
-### Producing error messages 
+# Producing error messages 
 
 When you begin incorporating flags, its important that you set up some error messages to help people troubleshoot why the script might not be working for them. As by default, the error messages produced by BASH might not be the most informative to someone unfamiliar with the language.
 
@@ -146,7 +146,7 @@ To define the output as the working directory you will need to use the function 
 
 </details>
 
-### Generating logs-files
+# Generating logs-files
 
 Log files are invaluable for troubleshooting your scripts, or having a record of every run of your script (think of them as a lab book entry). You might not always keep all logs, but they are useful for looking back and remining yourself of what parameters the script was run using.
 
@@ -174,7 +174,7 @@ exec > >( tee -a "${logfile}" ) 2>&1
 
 With that you will generate a output containing the standard outputs and the standard errors, which is great for troubleshooting your code. If you are routinely sending scripts to a HPC, the submission manager of that HPC more than likely generates log files, so you might not actually need this unless you want to hoard log files. 
 
-### Environment setup
+# Environment setup
 
 Now that much of your script is defined for function, you can begin setting up the working environment to utilise your desired function. This might include defining paths to databases, or opening a conda enviroment. This is a very personalised process for your script and I wont cover mush, but will make a note about conda.
 
@@ -206,7 +206,7 @@ echo "${logfile};${forward}:${reverse};${min_rlen};${min_clen}" >> assembly.para
 ```
 
 
-### Making a pretty script!
+# Making a pretty script!
 In the long matrix stream of text that can be printed to you terminal, it is often useful to have important text stand out. This could be a missing file, non-existent paths, location of output file...
 
 Adding color to you script can be definted very easily. First you must indicate the color of the text needs to change using: <code>\033[</code>. This open up all subsequent text to a color change, BUT no color has been defined yet. To define a color your must add the approporiate ANSI escape codes (Table 1). For red text you would define it as: <code>\033[31m</code>. All text that follows this will be green. To revert the color back to default (typically white in a console), you need to close the escape code with a <code>\033[m</code>.
@@ -241,7 +241,7 @@ This alows you to change the text color as follows:
 echo -e "${red}ERROR: something has gone very wrong because the text is all red!${nocolor}"
 ```
 
-### Adding a timestamp to the end of your script
+# Adding a timestamp to the end of your script
 If your optimising your scripts and trying to get an idea of run-time and computing resources its useful to print out the run time. This is easily done by first creating a timestamp at the  start and the end of your script, the  calculating the elapsed time, then printing the time.
 
 ```{sh}
@@ -273,7 +273,7 @@ If you are testing multiple computing resource allocation and different processi
 echo -e "phylogeny.sh;${THREADS};${NBOOTSTRAPS};${NUMSEQUENCES};${hrs}:${min}:${sec}" >> computing-time-test.csv
 ```
 
-### <code>true</code>/<code>false</code> scenarios:
+## <code>true</code>/<code>false</code> scenarios:
 
 Previously the idea of having a true/false argument for dissabling the error correction of SPAdes, as an example. If you have included an argument for when <code>QCSPADes == true</code> and when <code>QCSPADes == false</code>.
 
@@ -303,21 +303,21 @@ elif [[ QCSPADes == false ]]; then
   spades.py -1 sample-1_R1.fastq.gz -2 sample-1_R2.fastq.gz -o sample-1_assembly-out
 fi
 ```
-#### Not running the script if the output of the tool already exists:
+# Not running the script if the output of the tool already exists:
 In the example [bin/tb-profiler_v1.sh](URL) you can see that there is an example to search a collated output from previous runs of this scrip before deciing to run the script or not. It uses an <code>if</code> statement to determine wether that particular sampleID exists the output, and if it does not (i.e. ) to run the script. But if the output does exists (i.e. ), the it skips that particuler sample.
 
 ```{sh}
 
 ```
 
-#### Forcing the script to run even if the output exists:
+## Forcing the script to run even if the output exists:
 In a more sophisticated version of the script [bin/tb-profiler_v2.sh](URL) there is an additional flag to force the script to overright the previous output (i.e. ) using a flag of <code>-F</code>.
 
 ```{sh}
 
 ```
 
-#### Adding a counter if processing multiple samples
+## Adding a counter if processing multiple samples
 If a single process is quick and not computationaly demanding, then loops are a good way to parse through lots of samples at once. I like to add a counter, so that I can keep track of where the script is at when I send it to a HPC.
 
 To add a counter, you first must set the counter at one: <code>COUNTER=1</code>, then you will want to get the total number of samples to be processed: <code>TOTAL=$(ls ${DIRECTORY}/*R1.fastq.gz | wc -l)</code>. With those now defined you can start the loop. In this example the loop is utilising the path <code>${DIRECTORY}</code> and searching for files containing the suffix <code>\*_R1.fastq.gz</code>. This is done to capture the sample ID by using <code>basename</code> to remove the path and suffic of the R1 file.
@@ -390,17 +390,55 @@ for file in ${DIRECTORY}/*R1.fastq.gz; do
 done
 ```
 
-### Submitting modular scripts to HCP
+## Submitting modular scripts to HCP
 
 Depending on your computing cluster server, you will be able to directly submit these scripts given that you provide sufficient information in your code to run with the necessary computing resources.
 
 **SunGrid system**
-For a SunGrid system you have to use <code>qsub</code> as your main command for submitting scripts. Because of how these scripts were writen, there are not cluster specific parameters defined within the script, so they can be defined with the script submission command
+For a SunGrid system you have to use <code>qsub</code> as your main command for submitting scripts. Because of how these scripts were written, there are not cluster specific parameters defined within the script, so they can be defined with the script submission command
 
 ```{sh}
-qsub 
+qsub -S /bin/bash -cwd -V -N assembly \
+        -o assembly.out -e assembly.err \
+        -l h=sge-exec-12, -q d10imppcv3 -pe smp 8 \
+        /path/to/assembly.sh -f sample1_R1.fastq.gz -r sample1_R2.fastq.gz
 ```
 
+Additionally if you have a lot of assemblies to run, you can submit them all at once to the HPC using a <code>for</code> loop and taking advantage of the command <code>sed</code> in order to remove the fasta '_R1' part of the suffix and replace it with '_R2', in addition to using <code>basename</code> to strip the path away from the file, and then remove the suffic for the R1 file to get the sampleID (which in this example is used as the job ID for the HPC).
+
+```{sh}
+for R1 in /path/to/fastq/*_R1.fastq.gz; do
+
+   R2=$($R1 | sed 's@_R1@_R2@g')
+   sampleID=$(basename $R1 _R1.fastq.gz)
+
+   qsub -S /bin/bash -cwd -V -N $sampleID \
+        -o assembly.out -e assembly.err \
+        -l h=sge-exec-12, -q d10imppcv3 -pe smp 8 \
+        /path/to/assembly.sh -f $R1 -r $R2
+
+done
+```
+But imagine you have a scenario where you have reads stored in different locations on your system, this approach will not work. In this scenario you can use <code>while</code> statement. First you would have to create a <code>TSV</code> or <code>CSV</code> file that has the infmation of the name of your sample, and the paths of the reads.
+
+```{sh}
+sample-01,/path/to/sample-01_R1.fastq.gz,/path/to/sample-01_R2.fastq.gz
+sample-02,/different/path/to/sample-02_R1.fastq.gz,/different/path/to/sample-02_R2.fastq.gz
+```
+With such a file we can start the <code>while</code> statement. 
+```{sh}
+while IFS=',' read -r sampleID R1 R2; do
+```
+You first start of with the while statement and specify the seperator of the text file being supplied to the statement using <code>IFS=','</code>. If you were using a tab-separated file instead you would use <code>IFS='\t'</code>. Next you specify how each column in that file should be defined as a variable for the <code>while</code> statement. In this scenario it is <code>sampleID R1 R2</code>. Finally you end the file with <code>; do</code> to indicate the start of the statement.
+```{sh}
+while IFS=',' read -r sampleID R1 R2; do
+   qsub -S /bin/bash -cwd -V -N $sampleID \
+        -o assembly.out -e assembly.err \
+        -l h=sge-exec-12, -q d10imppcv3 -pe smp 8 \
+        /path/to/assembly.sh -f $R1 -r $R2
+done
+```
+The rest of the statement is performed exactly the same way as the <code>for</code> loop, with the exception that we do not need to use <code>basename</code> to get the sampleID or use <code>sed</code> to modify the path to capture the R2 path. This approach is more sophisticated, and is less also leaves a track record of the paths and sampleIDs.
 
 ### Example scripts
 Here are some examples of scripts, you can also find these scripts in in <code>bin/</code>. Take note how these scripts make use of all that has been discussed in this guide 
