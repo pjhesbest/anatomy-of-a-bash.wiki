@@ -12,7 +12,7 @@ I like to think of scripts as often composed of three parts, a set-up, the main,
 
 This tutorial will mostly dicuss the setup of a script, as that is where you can refine your script to be modular. In the example blow you can see highlighted the what that setup might look like (Figure 2.). 
 
-![image](figures/Figure2.png)
+![](https://github.com/pjhesbest/anatomy-of-a-bash/blob/main/figures/Figure2.png)
 <small>**Figure 2.** Example script that downloads from NCBI the assembly data for bacterial genomes and accepts a list of bacterial genome accession IDs to download either the nucleotides or proteins. Highlighted is the part of the script that will be covered in this guide.</small>
 
 # Starting your script with a bang
@@ -235,7 +235,7 @@ This is quite a awkward to add and you can very easily miss a closure, and the t
 green='\033[32m'; red='\033[31m'; cyan='\033[36m'; purple='\033[35m'; nocolor='\033[m'
 ```
 
-This alows you to change the text color as follows:
+This allows you to change the text color as follows:
 
 ```{sh}
 echo -e "${red}ERROR: something has gone very wrong because the text is all red!${nocolor}"
@@ -304,7 +304,7 @@ elif [[ QCSPADes == false ]]; then
 fi
 ```
 # Not running the script if the output of the tool already exists:
-In the example [bin/tb-profiler_v1.sh](URL) you can see that there is an example to search a collated output from previous runs of this scrip before deciing to run the script or not. It uses an <code>if</code> statement to determine wether that particular sampleID exists the output, and if it does not (i.e. ) to run the script. But if the output does exists (i.e. ), the it skips that particuler sample.
+In the example [bin/tb-profiler_v1.sh](URL) you can see that there is an example to search a collated output from previous runs of this scrip before deciding to run the script or not. It uses an <code>if</code> statement to determine whether that particular sampleID exists the output, and if it does not (i.e. ) to run the script. But if the output does exists (i.e. ), the it skips that particular sample.
 
 ```{sh}
 
@@ -318,9 +318,9 @@ In a more sophisticated version of the script [bin/tb-profiler_v2.sh](URL) there
 ```
 
 ## Adding a counter if processing multiple samples
-If a single process is quick and not computationaly demanding, then loops are a good way to parse through lots of samples at once. I like to add a counter, so that I can keep track of where the script is at when I send it to a HPC.
+If a single process is quick and not computational demanding, then loops are a good way to parse through lots of samples at once. I like to add a counter, so that I can keep track of where the script is at when I send it to a HPC.
 
-To add a counter, you first must set the counter at one: <code>COUNTER=1</code>, then you will want to get the total number of samples to be processed: <code>TOTAL=$(ls ${DIRECTORY}/*R1.fastq.gz | wc -l)</code>. With those now defined you can start the loop. In this example the loop is utilising the path <code>${DIRECTORY}</code> and searching for files containing the suffix <code>\*_R1.fastq.gz</code>. This is done to capture the sample ID by using <code>basename</code> to remove the path and suffic of the R1 file.
+To add a counter, you first must set the counter at one: <code>COUNTER=1</code>, then you will want to get the total number of samples to be processed: <code>TOTAL=$(ls ${DIRECTORY}/*R1.fastq.gz | wc -l)</code>. With those now defined you can start the loop. In this example the loop is utilizing the path <code>${DIRECTORY}</code> and searching for files containing the suffix <code>\*_R1.fastq.gz</code>. This is done to capture the sample ID by using <code>basename</code> to remove the path and suffic of the R1 file.
 
 ```{sh}
 COUNTER=0
@@ -442,6 +442,6 @@ The rest of the statement is performed exactly the same way as the <code>for</co
 
 ### Example scripts
 Here are some examples of scripts, you can also find these scripts in in <code>bin/</code>. Take note how these scripts make use of all that has been discussed in this guide 
-![image](figures/Figure3.png)
+![](https://github.com/pjhesbest/anatomy-of-a-bash/blob/main/figures/Figure3.png)
 
-![image](figures/Figure4.png)
+![](https://github.com/pjhesbest/anatomy-of-a-bash/blob/main/figures/Figure4.png)
