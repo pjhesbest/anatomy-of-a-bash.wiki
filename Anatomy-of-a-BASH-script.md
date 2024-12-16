@@ -202,7 +202,7 @@ Personalising your scripts is very simple, and can be easily modified to meet yo
 ```{sh}
 echo "${logfile};${forward}:${reverse};${min_rlen};${min_clen}" >> assembly.params.log
 ```
-# Making a pretty script!
+# Adding color to your scripts!
 In the long matrix stream of text that can be printed to you terminal, it is often useful to have important text stand out. This could be a missing file, non-existent paths, location of output file...
 
 Adding color to you script can be definted very easily. First you must indicate the color of the text needs to change using: <code>\033[</code>. This open up all subsequent text to a color change, BUT no color has been defined yet. To define a color your must add the approporiate ANSI escape codes (Table 1). For red text you would define it as: <code>\033[31m</code>. All text that follows this will be green. To revert the color back to default (typically white in a console), you need to close the escape code with a <code>\033[m</code>.
@@ -237,7 +237,7 @@ This allows you to change the text color as follows:
 echo -e "${red}ERROR: something has gone very wrong because the text is all red!${nocolor}"
 ```
 
-## Adding a timestamp to the end of your script
+# Adding a timestamp to the end of your script
 If your optimising your scripts and trying to get an idea of run-time and computing resources its useful to print out the run time. This is easily done by first creating a timestamp at the  start and the end of your script, the  calculating the elapsed time, then printing the time.
 
 ```{sh}
