@@ -87,7 +87,7 @@ You can change this to have as many or as few arguments as you want. It is impor
 
 A final feature you can take advatage of is utilising a <code>true</code>/<code>false</code> statement in the argument definement (e.g <code>Q)QCSPAdes=false;;</code>). For example, the assembler  SPAdes perform an optional read error correction by default, but if you perform error correction prior you may want to disable this with the SPAdes specific flag <code>--only-assembler</code>. In the example script the the flag <code>-Q</code> is added for when you want SPAdes to only perform the assembly, or omit the flag it in order to resort to the default setting, which in the example is false (i.e. perform/do not disable error correction). If you do this, you will later have to include an <code>if</code> statement in order to enact this in both a <code>true</code> and <code>false</code> scenario (this will be covered later).
 
-# Producing error messages 
+## Producing error messages 
 
 When you begin incorporating flags, its important that you set up some error messages to help people troubleshoot why the script might not be working for them. As by default, the error messages produced by BASH might not be the most informative to someone unfamiliar with the language.
 
@@ -146,7 +146,7 @@ To define the output as the working directory you will need to use the function 
 
 </details>
 
-# Generating logs-files
+## Generating logs-files
 
 Log files are invaluable for troubleshooting your scripts, or having a record of every run of your script (think of them as a lab book entry). You might not always keep all logs, but they are useful for looking back and remining yourself of what parameters the script was run using.
 
@@ -174,7 +174,7 @@ exec > >( tee -a "${logfile}" ) 2>&1
 
 With that you will generate a output containing the standard outputs and the standard errors, which is great for troubleshooting your code. If you are routinely sending scripts to a HPC, the submission manager of that HPC more than likely generates log files, so you might not actually need this unless you want to hoard log files. 
 
-# Environment setup
+## Environment setup
 
 Now that much of your script is defined for function, you can begin setting up the working environment to utilise your desired function. This might include defining paths to databases, or opening a conda enviroment. This is a very personalised process for your script and I wont cover mush, but will make a note about conda.
 
@@ -206,7 +206,7 @@ echo "${logfile};${forward}:${reverse};${min_rlen};${min_clen}" >> assembly.para
 ```
 
 
-# Making a pretty script!
+## Making a pretty script!
 In the long matrix stream of text that can be printed to you terminal, it is often useful to have important text stand out. This could be a missing file, non-existent paths, location of output file...
 
 Adding color to you script can be definted very easily. First you must indicate the color of the text needs to change using: <code>\033[</code>. This open up all subsequent text to a color change, BUT no color has been defined yet. To define a color your must add the approporiate ANSI escape codes (Table 1). For red text you would define it as: <code>\033[31m</code>. All text that follows this will be green. To revert the color back to default (typically white in a console), you need to close the escape code with a <code>\033[m</code>.
@@ -241,7 +241,7 @@ This allows you to change the text color as follows:
 echo -e "${red}ERROR: something has gone very wrong because the text is all red!${nocolor}"
 ```
 
-# Adding a timestamp to the end of your script
+## Adding a timestamp to the end of your script
 If your optimising your scripts and trying to get an idea of run-time and computing resources its useful to print out the run time. This is easily done by first creating a timestamp at the  start and the end of your script, the  calculating the elapsed time, then printing the time.
 
 ```{sh}
