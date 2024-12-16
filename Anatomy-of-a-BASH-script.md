@@ -436,7 +436,7 @@ done
 ```
 The rest of the statement is performed exactly the same way as the <code>for</code> loop, with the exception that we do not need to use <code>basename</code> to get the sampleID or use <code>sed</code> to modify the path to capture the R2 path. This approach is more sophisticated, and is less also leaves a track record of the paths and sampleIDs.
 
-### Example scripts
+# Example scripts
 Here are some examples of scripts, you can also find these scripts in in <code>bin/</code>. Take note how these scripts make use of all that has been discussed in this guide 
 ![](https://github.com/pjhesbest/anatomy-of-a-bash/blob/main/figures/Figure3.png)
 
