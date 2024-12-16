@@ -1,5 +1,3 @@
-## Anatomy of a BASH script
-
 # Modular scripts
 Since most of my script are sent to a computing cluter, they must be send in the form of a BASH script (some servers do accept python scripts, though I have had a problem in the past with activing conda). For simple local operations, such as using <code>seqkit</code> to check the number of reads of a FASTQ/A file, I use them as is, but when I want to perform an assembly and QC the contics, I would write a simple script that I can send to a cluster.
 
@@ -87,7 +85,7 @@ You can change this to have as many or as few arguments as you want. It is impor
 
 A final feature you can take advatage of is utilising a <code>true</code>/<code>false</code> statement in the argument definement (e.g <code>Q)QCSPAdes=false;;</code>). For example, the assembler  SPAdes perform an optional read error correction by default, but if you perform error correction prior you may want to disable this with the SPAdes specific flag <code>--only-assembler</code>. In the example script the the flag <code>-Q</code> is added for when you want SPAdes to only perform the assembly, or omit the flag it in order to resort to the default setting, which in the example is false (i.e. perform/do not disable error correction). If you do this, you will later have to include an <code>if</code> statement in order to enact this in both a <code>true</code> and <code>false</code> scenario (this will be covered later).
 
-## Producing error messages 
+# Producing error messages 
 
 When you begin incorporating flags, its important that you set up some error messages to help people troubleshoot why the script might not be working for them. As by default, the error messages produced by BASH might not be the most informative to someone unfamiliar with the language.
 
@@ -146,7 +144,7 @@ To define the output as the working directory you will need to use the function 
 
 </details>
 
-## Generating logs-files
+# Generating logs-files
 
 Log files are invaluable for troubleshooting your scripts, or having a record of every run of your script (think of them as a lab book entry). You might not always keep all logs, but they are useful for looking back and remining yourself of what parameters the script was run using.
 
@@ -174,7 +172,7 @@ exec > >( tee -a "${logfile}" ) 2>&1
 
 With that you will generate a output containing the standard outputs and the standard errors, which is great for troubleshooting your code. If you are routinely sending scripts to a HPC, the submission manager of that HPC more than likely generates log files, so you might not actually need this unless you want to hoard log files. 
 
-## Environment setup
+# Environment setup
 
 Now that much of your script is defined for function, you can begin setting up the working environment to utilise your desired function. This might include defining paths to databases, or opening a conda enviroment. This is a very personalised process for your script and I wont cover mush, but will make a note about conda.
 
@@ -204,9 +202,7 @@ Personalising your scripts is very simple, and can be easily modified to meet yo
 ```{sh}
 echo "${logfile};${forward}:${reverse};${min_rlen};${min_clen}" >> assembly.params.log
 ```
-
-
-## Making a pretty script!
+# Making a pretty script!
 In the long matrix stream of text that can be printed to you terminal, it is often useful to have important text stand out. This could be a missing file, non-existent paths, location of output file...
 
 Adding color to you script can be definted very easily. First you must indicate the color of the text needs to change using: <code>\033[</code>. This open up all subsequent text to a color change, BUT no color has been defined yet. To define a color your must add the approporiate ANSI escape codes (Table 1). For red text you would define it as: <code>\033[31m</code>. All text that follows this will be green. To revert the color back to default (typically white in a console), you need to close the escape code with a <code>\033[m</code>.
@@ -273,7 +269,7 @@ If you are testing multiple computing resource allocation and different processi
 echo -e "phylogeny.sh;${THREADS};${NBOOTSTRAPS};${NUMSEQUENCES};${hrs}:${min}:${sec}" >> computing-time-test.csv
 ```
 
-## <code>true</code>/<code>false</code> scenarios:
+# <code>true</code>/<code>false</code> scenarios:
 
 Previously the idea of having a true/false argument for dissabling the error correction of SPAdes, as an example. If you have included an argument for when <code>QCSPADes == true</code> and when <code>QCSPADes == false</code>.
 
@@ -310,14 +306,14 @@ In the example [bin/tb-profiler_v1.sh](URL) you can see that there is an example
 
 ```
 
-## Forcing the script to run even if the output exists:
+# Forcing the script to run even if the output exists:
 In a more sophisticated version of the script [bin/tb-profiler_v2.sh](URL) there is an additional flag to force the script to overright the previous output (i.e. ) using a flag of <code>-F</code>.
 
 ```{sh}
 
 ```
 
-## Adding a counter if processing multiple samples
+# Adding a counter if processing multiple samples
 If a single process is quick and not computational demanding, then loops are a good way to parse through lots of samples at once. I like to add a counter, so that I can keep track of where the script is at when I send it to a HPC.
 
 To add a counter, you first must set the counter at one: <code>COUNTER=1</code>, then you will want to get the total number of samples to be processed: <code>TOTAL=$(ls ${DIRECTORY}/*R1.fastq.gz | wc -l)</code>. With those now defined you can start the loop. In this example the loop is utilizing the path <code>${DIRECTORY}</code> and searching for files containing the suffix <code>\*_R1.fastq.gz</code>. This is done to capture the sample ID by using <code>basename</code> to remove the path and suffic of the R1 file.
@@ -390,7 +386,7 @@ for file in ${DIRECTORY}/*R1.fastq.gz; do
 done
 ```
 
-## Submitting modular scripts to HCP
+# Submitting modular scripts to HCP
 
 Depending on your computing cluster server, you will be able to directly submit these scripts given that you provide sufficient information in your code to run with the necessary computing resources.
 
