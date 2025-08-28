@@ -1,9 +1,17 @@
 ## Introduction
-For a long time my bioinformatic analyses were very laborious and slow. This was a result of my scripts being built specifically for a particular sample(s), possibly a consequence of the way most bioinfomatics courses/tutorials are taught, which is to have a single sample going through a process at one time, using a loops to parse through multiple samples. Once the quantity of data being procesed at any single timepoint scales up, you can end up over-relying on loops to go parse through all my samples at each step which can make then incredibly slow and limiting. Paths were specific to a certain data/directories, defined variables were specific to the server I was using at the time, ect. While this is not a unusual way to perform your genomic analysis and data processing, it can all fall apart when you move institute, share scripts/data, or try to make the scripts/data publically available. Just know that BASH is not always the best language for achieving this (python is a good alternative), but if all you know is a little BASH and havent had the time to learn Python, or another laguage, this guide is to help you start writing some multi-sample functioning scripts that can be submitted to server and help you generate lots of data in consistent manners that can be shared with colleagues, and immediately deposited into project repositories for reviwers and readers to utilise.
+
+### Why write modular scripts?
+
+For a long time, my bioinformatics analyses were slow and laborious. This was mostly because my scripts were built specifically for a particular sample (or set of samples). This approach likely stems from the way most bioinformatics courses and tutorials are taught—running a single sample through a process at a time, then using loops to parse multiple samples.
+
+The problem is that once the amount of data scales up, over-relying on loops to process every sample at each step can make scripts painfully slow and limiting. Paths are often hard-coded to a particular directory, variables may be specific to a single server, and so on. While this is a common way to handle genomic analysis and data processing, it quickly falls apart when you move institutes, share your scripts, or try to make your work publicly available.
+
+BASH isn’t always the best language for modular, scalable workflows (Python is a strong alternative), but if you’re comfortable with a little BASH and haven’t had time to dive into Python yet, this guide is for you. It will help you start writing multi-sample scripts that can be submitted to a server, generate data consistently, and be easily shared with colleagues—or deposited directly into project repositories for reviewers and readers to use.
 
 ### Aims:
 
-The main aim of this guide is to show you ways to write BASH, R and Python scripts that: 
+The main aim of this guide is to show you ways to write BASH, R and Python scripts that:
+
 1. Perform single/limited function(s) - suitable for any appropriate data-type for that function/programme (*modular scripts*)
 2. Using data located in any part of the computer/server
 3. Producing outputs in a default or specified location/name
@@ -12,7 +20,8 @@ The main aim of this guide is to show you ways to write BASH, R and Python scrip
 6. Can be submited to any server type (e.g. SunCluter, SLURM).
 
 ### Definitions
-A lot of these termsn/phrases should be familiar to you already if you have been running commands in a termina and submitting jobs to a high-performing computer. Some of these terms are my own descrption of things, they might not be universily recognised, but it is how I think of them (Table 1).
+
+Many of these terms and phrases should already be familiar if you’ve been running commands in a terminal or submitting jobs to a high-performance computer. Some of the terms are my own descriptions — they might not be universally recognized, but they reflect how I think about them (see Table 1).
 
 <details>
 <summary>Table 1. Glossary of terms</summary>
